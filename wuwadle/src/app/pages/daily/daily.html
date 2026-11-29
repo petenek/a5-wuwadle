@@ -1,0 +1,7 @@
+<h1>Daily</h1>
+
+<ul>
+  @for (c of characters; track c.id) {
+    <li>{{ c.name }} - {{ c.element }} - {{ c.weapon }}</li>
+  }
+</ul>
