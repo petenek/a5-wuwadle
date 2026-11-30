@@ -15,8 +15,15 @@ export class Daily {
   guessText = '';
   guesses: Character[] = [];
   message = '';
+  answer = this.pickDailyAnswer();
+  won = false;
+  
 
   submitGuess() {
+    if (this.won) {
+      return;
+    }
+
     const found = this.characters.find(
       (c) => c.name.toLowerCase() === this.guessText.trim().toLowerCase()
     );
@@ -34,5 +41,18 @@ export class Daily {
     this.guesses.unshift(found);
     this.guessText = '';
     this.message = '';
+
+    if (found.id === this.answer.id) {
+      this.won = true;
+      this.message = 'You got it in ' + this.guesses.length + ' guesses!';
+    }
+  }
+
+  pickDailyAnswer(): Character {
+    const start = new Date(2026, 0, 1);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today.getTime() - start.getTime()) / 86400000);
+    return this.characters[days % this.characters.length];
   }
 }
