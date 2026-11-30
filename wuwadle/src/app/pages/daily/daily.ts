@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CHARACTERS } from '../../data/characters';
 import { Character } from '../../data/character';
+import { compareCharacters } from '../../data/compare';
 
 @Component({
   selector: 'app-daily',
@@ -13,7 +14,7 @@ import { Character } from '../../data/character';
 export class Daily {
   characters = CHARACTERS;
   guessText = '';
-  guesses: Character[] = [];
+  guesses: any[] = [];
   message = '';
   answer = this.pickDailyAnswer();
   won = false;
@@ -33,12 +34,12 @@ export class Daily {
       return;
     }
 
-    if (this.guesses.includes(found)) {
+    if (this.guesses.some((g) => g.character.id === found.id)) {
       this.message = 'You already guessed that one.';
       return;
     }
 
-    this.guesses.unshift(found);
+    this.guesses.unshift({character: found, hints: compareCharacters(found, this.answer),});
     this.guessText = '';
     this.message = '';
 
