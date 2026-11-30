@@ -1,7 +1,24 @@
 <h1>Daily</h1>
 
-<ul>
+<label for="guess">Guess a Resonator</label>
+<input
+  id="guess"
+  list="names"
+  [(ngModel)]="guessText"
+  (keyup.enter)="submitGuess()"
+  placeholder="Type a name..."
+/>
+<datalist id="names">
   @for (c of characters; track c.id) {
-    <li>{{ c.name }} - {{ c.element }} - {{ c.weapon }}</li>
+    <option [value]="c.name"></option>
+  }
+</datalist>
+<button (click)="submitGuess()">Guess</button>
+
+<p>{{ message }}</p>
+
+<ul>
+  @for (g of guesses; track g.id) {
+    <li>{{ g.name }}</li>
   }
 </ul>
