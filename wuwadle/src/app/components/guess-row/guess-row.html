@@ -1,0 +1,9 @@
+<div class="row">
+  <div class="name">{{ guess.character.name }}</div>
+  @for (h of guess.hints; track h.label) {
+    <div [class]="'tile ' + h.status">
+      <span>{{ symbolFor(h.status) }}</span>
+      {{ h.value }} {{ h.arrow }}
+    </div>
+  }
+</div>

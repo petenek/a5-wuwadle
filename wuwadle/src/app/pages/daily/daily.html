@@ -19,12 +19,5 @@
 <p>Testing only - answer: {{ answer.name }}</p>
 
 @for (g of guesses; track g.character.id) {
-  <div>
-    <strong>{{ g.character.name }}</strong>
-    <ul>
-      @for (h of g.hints; track h.label) {
-        <li>{{ h.label }}: {{ h.value }} [{{ h.status }}] {{ h.arrow }}</li>
-      }
-    </ul>
-  </div>
+  <app-guess-row [guess]="g" />
 }

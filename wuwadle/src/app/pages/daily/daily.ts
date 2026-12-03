@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { CHARACTERS } from '../../data/characters';
 import { Character } from '../../data/character';
 import { compareCharacters } from '../../data/compare';
+import { GuessRow } from '../../components/guess-row/guess-row';
 
 @Component({
   selector: 'app-daily',
-  imports: [FormsModule],
+  imports: [FormsModule, GuessRow],
   templateUrl: './daily.html',
   styleUrl: './daily.css',
 })
