@@ -5,6 +5,7 @@ import { compareCharacters } from '../../data/compare';
 import { GuessRow } from '../../components/guess-row/guess-row';
 import { GuessHeader } from '../../components/guess-header/guess-header';
 import { getCoins, addCoins } from '../../data/coins';
+import { recordWin } from '../../data/stats';
 
 @Component({
   selector: 'app-unlimited',
@@ -67,6 +68,7 @@ export class Unlimited implements OnInit {
   async awardCoins() {
     const reward = this.rewardFor(this.guesses.length);
     this.coins = await addCoins(reward);
+    await recordWin('unlimited', this.guesses.length);
     this.message = this.message + ' +' + reward + ' coins!';
     this.cdr.markForCheck();
   }

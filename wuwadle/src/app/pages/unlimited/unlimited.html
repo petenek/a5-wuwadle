@@ -1,29 +1,33 @@
 <h1>Unlimited</h1>
 <p>Coins: {{ coins }}</p>
 
-<label for="guess">Guess a Resonator</label>
-<input
-  id="guess"
-  list="names"
-  [(ngModel)]="guessText"
-  (keyup.enter)="submitGuess()"
-  placeholder="Type a name..."
-/>
-<datalist id="names">
-  @for (c of characters; track c.id) {
-    <option [value]="c.name"></option>
-  }
-</datalist>
-<button (click)="submitGuess()">Guess</button>
-<button (click)="newGame()">New game</button>
+<div class="guess-form">
+    <label for="guess">Guess a Resonator</label>
+    <input
+    id="guess"
+    list="names"
+    [(ngModel)]="guessText"
+    (keyup.enter)="submitGuess()"
+    placeholder="Type a name..."
+    />
+    <datalist id="names">
+    @for (c of characters; track c.id) {
+        <option [value]="c.name"></option>
+    }
+    </datalist>
+    <button (click)="submitGuess()">Guess</button>
+    <button (click)="newGame()">New game</button>
+</div>
 
 <p>{{ message }}</p>
 <p>Testing only - answer: {{ answer.name }}</p>
 
-@if (guesses.length > 0) {
-  <app-guess-header />
-}
+<div class="grid-scroll">
+  @if (guesses.length > 0) {
+    <app-guess-header />
+  }
 
-@for (g of guesses; track g.character.id) {
-  <app-guess-row [guess]="g" />
-}
+  @for (g of guesses; track g.character.id) {
+    <app-guess-row [guess]="g" />
+  } 
+</div>

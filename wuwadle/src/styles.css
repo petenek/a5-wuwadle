@@ -1,1 +1,106 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #0b1220;
+  --panel: #121b2e;
+  --border: #24324d;
+  --text: #e6edf7;
+  --muted: #c3d0e4;
+  --accent: #5cc8ff;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(11, 18, 32, 0.66), rgba(11, 18, 32, 0.66)), url('./app/bg.jpg');
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+app-daily,
+app-unlimited,
+app-chests,
+app-stats {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+h1 {
+  margin: 8px 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+}
+
+p {
+  color: var(--muted);
+}
+
+input {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+button {
+  min-height: 40px;
+  margin-left: 6px;
+  padding: 0 16px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guess-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.guess-form label {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.guess-form input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.guess-form button {
+  margin-left: 0;
+}
+
+.grid-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  app-daily,
+  app-unlimited,
+  app-chests,
+  app-stats {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

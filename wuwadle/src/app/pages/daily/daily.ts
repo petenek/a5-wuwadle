@@ -7,6 +7,7 @@ import { GuessRow } from '../../components/guess-row/guess-row';
 import { GuessHeader } from '../../components/guess-header/guess-header';
 import { saveData, loadData } from '../../data/storage';
 import { getCoins, addCoins } from '../../data/coins';
+import { recordWin } from '../../data/stats';
 
 @Component({
   selector: 'app-daily',
@@ -77,6 +78,7 @@ export class Daily implements OnInit {
 
   async awardCoins() {
     this.coins = await addCoins(160);
+    await recordWin('daily', this.guesses.length);
     this.cdr.markForCheck();
   }
 
