@@ -18,6 +18,10 @@
 <p>{{ message }}</p>
 <p>Testing only - answer: {{ answer.name }}</p>
 
+@if (guesses.length > 0) {
+  <app-guess-header />
+}
+
 @for (g of guesses; track g.character.id) {
   <app-guess-row [guess]="g" />
 }

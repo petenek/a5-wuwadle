@@ -4,10 +4,11 @@ import { CHARACTERS } from '../../data/characters';
 import { Character } from '../../data/character';
 import { compareCharacters } from '../../data/compare';
 import { GuessRow } from '../../components/guess-row/guess-row';
+import { GuessHeader } from '../../components/guess-header/guess-header';
 
 @Component({
   selector: 'app-daily',
-  imports: [FormsModule, GuessRow],
+  imports: [FormsModule, GuessRow, GuessHeader],
   templateUrl: './daily.html',
   styleUrl: './daily.css',
 })
@@ -46,7 +47,7 @@ export class Daily {
 
     if (found.id === this.answer.id) {
       this.won = true;
-      this.message = 'You got it in ' + this.guesses.length + ' guesses!';
+      this.message = 'You got it in ' + this.guesses.length + ' guesses! The answer was ' + this.answer.name;
     }
   }
 
