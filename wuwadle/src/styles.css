@@ -124,4 +124,15 @@ button:disabled {
   h1 {
     font-size: 24px;
   }
+
+.guess-form app-guess-search {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .guess-form > button {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }

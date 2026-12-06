@@ -1,5 +1,5 @@
 import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
-import { getCoins, spendCoins } from '../../data/coins';
+import { getCoins, addCoins, spendCoins } from '../../data/coins';
 import { addToCollection } from '../../data/collection';
 import { openChests, PullResult } from '../../data/pull';
 import { CHESTS } from '../../data/chest-config';
