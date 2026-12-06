@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search {
+  position: relative;
+}
+
+.search-row {
+  display: flex;
+  gap: 6px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 280px;
+  margin: 4px 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: #121b2e;
+  border: 1px solid #24324d;
+  border-radius: 6px;
+}
+
+.dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dropdown li:hover {
+  background: #24324d;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}

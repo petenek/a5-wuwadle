@@ -1,5 +1,4 @@
 import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CHARACTERS } from '../../data/characters';
 import { Character } from '../../data/character';
 import { compareCharacters } from '../../data/compare';
@@ -8,10 +7,11 @@ import { GuessHeader } from '../../components/guess-header/guess-header';
 import { saveData, loadData } from '../../data/storage';
 import { getCoins, addCoins } from '../../data/coins';
 import { recordWin } from '../../data/stats';
+import { GuessSearch } from '../../components/guess-search/guess-search';
 
 @Component({
   selector: 'app-daily',
-  imports: [FormsModule, GuessRow, GuessHeader],
+  imports: [GuessSearch, GuessRow, GuessHeader],
   templateUrl: './daily.html',
   styleUrl: './daily.css',
 })
@@ -26,6 +26,14 @@ export class Daily implements OnInit {
   coins = 0;
   private cdr = inject(ChangeDetectorRef);
   
+  get guessedIds(): number[] {
+    return this.guesses.map((g) => g.character.id);
+  }
+
+  onPick(name: string) {
+    this.guessText = name;
+    this.submitGuess();
+  }
 
   submitGuess() {
     if (this.won) {

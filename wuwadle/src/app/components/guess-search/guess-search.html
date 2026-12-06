@@ -1,0 +1,32 @@
+<div class="search">
+  <div class="search-row">
+    <input
+      id="guess"
+      autocomplete="off"
+      [(ngModel)]="text"
+      (input)="open = true"
+      (focus)="open = true"
+      (blur)="open = false"
+      (keydown.enter)="onEnter()"
+      (keydown.escape)="open = false"
+      placeholder="Search character..."
+    />
+    <button (click)="onEnter()">Guess</button>
+  </div>
+
+  @if (open && matches.length > 0) {
+    <ul class="dropdown">
+      @for (c of matches; track c.id) {
+        <li (mousedown)="choose(c.name); $event.preventDefault()">
+          <img
+            class="icon"
+            [src]="iconFor(c.name)"
+            alt=""
+            (error)="$any($event.target).style.display = 'none'"
+          />
+          <span>{{ c.name }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

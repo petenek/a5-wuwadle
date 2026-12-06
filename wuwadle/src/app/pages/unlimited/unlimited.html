@@ -2,21 +2,13 @@
 <p>Coins: {{ coins }}</p>
 
 <div class="guess-form">
-    <label for="guess">Guess a Resonator</label>
-    <input
-    id="guess"
-    list="names"
-    [(ngModel)]="guessText"
-    (keyup.enter)="submitGuess()"
-    placeholder="Search character..."
-    />
-    <datalist id="names">
-    @for (c of characters; track c.id) {
-        <option [value]="c.name"></option>
-    }
-    </datalist>
-    <button (click)="submitGuess()">Guess</button>
-    <button (click)="newGame()">New game</button>
+  <label for="guess">Guess a Resonator</label>
+  <app-guess-search
+    [characters]="characters"
+    [guessedIds]="guessedIds"
+    (picked)="onPick($event)"
+  />
+  <button (click)="newGame()">New game</button>
 </div>
 
 <p>{{ message }}</p>

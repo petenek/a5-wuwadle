@@ -1,15 +1,15 @@
 import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CHARACTERS } from '../../data/characters';
 import { compareCharacters } from '../../data/compare';
 import { GuessRow } from '../../components/guess-row/guess-row';
 import { GuessHeader } from '../../components/guess-header/guess-header';
 import { getCoins, addCoins } from '../../data/coins';
 import { recordWin } from '../../data/stats';
+import { GuessSearch } from '../../components/guess-search/guess-search';
 
 @Component({
   selector: 'app-unlimited',
-  imports: [FormsModule, GuessRow, GuessHeader],
+  imports: [GuessSearch, GuessRow, GuessHeader],
   templateUrl: './unlimited.html',
   styleUrl: './unlimited.css',
 })
@@ -22,6 +22,15 @@ export class Unlimited implements OnInit {
   won = false;
   coins = 0;
   private cdr = inject(ChangeDetectorRef);
+
+  get guessedIds(): number[] {
+    return this.guesses.map((g) => g.character.id);
+  }
+
+  onPick(name: string) {
+    this.guessText = name;
+    this.submitGuess();
+  }
 
   submitGuess() {
     if (this.won) {

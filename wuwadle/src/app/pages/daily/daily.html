@@ -3,19 +3,11 @@
 
 <div class="guess-form">
   <label for="guess">Guess a Resonator</label>
-  <input
-    id="guess"
-    list="names"
-    [(ngModel)]="guessText"
-    (keyup.enter)="submitGuess()"
-    placeholder="Search character..."
+  <app-guess-search
+    [characters]="characters"
+    [guessedIds]="guessedIds"
+    (picked)="onPick($event)"
   />
-  <datalist id="names">
-    @for (c of characters; track c.id) {
-      <option [value]="c.name"></option>
-    }
-  </datalist>
-  <button (click)="submitGuess()">Guess</button>
 </div>
 
 <p>{{ message }}</p>
