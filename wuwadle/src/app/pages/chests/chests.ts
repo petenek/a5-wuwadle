@@ -14,6 +14,8 @@ import { iconUrl } from '../../data/icons';
 export class Chests implements OnInit {
   coins = 0;
   message = '';
+  opening = false;
+  openingType = '';
   results: PullResult[] = [];
   chests = CHESTS;
   chestTypes = Object.keys(CHESTS);
@@ -47,10 +49,21 @@ export class Chests implements OnInit {
       this.cdr.markForCheck();
       return;
     }
-    this.results = openChests(type, count);
-    await addToCollection(this.results.map((r) => r.character.name));
-    this.coins = await getCoins();
+
     this.message = '';
+    this.results = [];
+    this.opening = true;
+    this.openingType = type;
+    this.cdr.markForCheck();
+
+    const pulled = openChests(type, count);
+    await addToCollection(pulled.map((r) => r.character.name));
+    this.coins = await getCoins();
+    this.cdr.markForCheck();
+
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    this.results = pulled;
+    this.opening = false;
     this.cdr.markForCheck();
   }
 

@@ -12,8 +12,16 @@ export const CHESTS: Record<
   },
   ultra: {
     name: 'Ultra Chest',
-    cost: 800,
-    odds: { rare: 10, superRare: 20, epic: 40, mythic: 20, legendary: 10 },
+    cost: 640,
+    odds: { rare: 10, superRare: 15, epic: 40, mythic: 25, legendary: 10 },
     guarantee: 'legendary',
   },
+};
+
+export const SELL_VALUES: Record<string, number> = {
+  rare: 10,
+  superRare: 40,
+  epic: 80,
+  mythic: 200,
+  legendary: 800,
 };

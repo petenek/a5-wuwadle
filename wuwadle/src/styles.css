@@ -55,14 +55,35 @@ input {
 button {
   min-height: 54px;
   margin-left: 6px;
-  padding: 0 16px;
-  background: var(--accent);
-  border: 0;
-  border-radius: 6px;
-  color: var(--bg);
-  font-size: 18px;
+  padding: 0 22px;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    linear-gradient(135deg, #5cc8ff, #8b5cf6) border-box;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
   font-weight: 700;
+  letter-spacing: 1px;
   cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background:
+    linear-gradient(#1b2946, #1b2946) padding-box,
+    linear-gradient(135deg, #5cc8ff, #8b5cf6) border-box;
+  box-shadow: 0 0 18px rgba(92, 200, 255, 0.4);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .guess-form {

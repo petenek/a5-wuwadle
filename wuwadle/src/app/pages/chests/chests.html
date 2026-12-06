@@ -1,15 +1,14 @@
 <h1>Chests</h1>
-<p>Coins: {{ coins }}</p>
 <p role="status">{{ message }}</p>
 
 <div class="chest-list">
   @for (type of chestTypes; track type) {
-    <div class="chest">
+    <div class="chest" [class.shake]="opening && openingType === type">
       <h2>{{ chests[type].name }}</h2>
-      <button [disabled]="coins < costOf(type, 1)" (click)="open(type, 1)">
+      <button [disabled]="opening || coins < costOf(type, 1)" (click)="open(type, 1)">
         Open 1 ({{ costOf(type, 1) }})
       </button>
-      <button [disabled]="coins < costOf(type, 10)" (click)="open(type, 10)">
+      <button [disabled]="opening || coins < costOf(type, 10)" (click)="open(type, 10)">
         Open 10 ({{ costOf(type, 10) }})
       </button>
     </div>
@@ -20,15 +19,20 @@
 
 <div class="results">
   @for (r of results; track $index) {
-    <div [class]="'card ' + r.tier">
-      <img
-        class="portrait"
-        [src]="iconFor(r.character.name)"
-        alt=""
-        (error)="$any($event.target).style.display = 'none'"
-      />
-      <strong>{{ r.character.name }}</strong>
-      <span>{{ tierNames[r.tier] }}</span>
+    <div class="slot">
+      <div class="flipper" [style.animation-delay]="$index * 150 + 'ms'">
+        <div class="back">?</div>
+        <div [class]="'card front ' + r.tier">
+          <img
+            class="portrait"
+            [src]="iconFor(r.character.name)"
+            alt=""
+            (error)="$any($event.target).style.display = 'none'"
+          />
+          <strong>{{ r.character.name }}</strong>
+          <span>{{ tierNames[r.tier] }}</span>
+        </div>
+      </div>
     </div>
   }
 </div>

@@ -81,3 +81,104 @@ button:disabled {
 .legendary {
   border-color: #f43f5e;
 }
+
+.shake {
+  animation: shake 0.4s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.slot {
+  perspective: 800px;
+}
+
+.flipper {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: flip 0.6s ease both;
+}
+
+@keyframes flip {
+  from {
+    transform: rotateY(180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+.back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #121b2e;
+  border: 2px solid #475569;
+  border-radius: 10px;
+  color: #5cc8ff;
+  font-size: 32px;
+  font-weight: 700;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.front {
+  box-sizing: border-box;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.front.rare {
+  box-shadow: 0 0 6px #4a6fa5;
+}
+
+.front.superRare {
+  box-shadow: 0 0 8px #2aa198;
+}
+
+.front.epic {
+  box-shadow: 0 0 12px #8b5cf6;
+}
+
+.front.mythic {
+  box-shadow: 0 0 16px #f59e0b;
+}
+
+.front.legendary {
+  animation: legendary-glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes legendary-glow {
+  from {
+    box-shadow: 0 0 10px #f43f5e;
+  }
+  to {
+    box-shadow: 0 0 30px #f43f5e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .flipper,
+  .front.legendary {
+    animation: none;
+  }
+}

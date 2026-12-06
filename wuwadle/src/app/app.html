@@ -2,7 +2,19 @@
   <a routerLink="/daily" routerLinkActive="active">Daily</a>
   <a routerLink="/unlimited" routerLinkActive="active">Unlimited</a>
   <a routerLink="/chests" routerLinkActive="active">Chests</a>
-  <a routerLink="/stats" routerLinkActive="active">Stats</a>
+  <a routerLink="/stats" routerLinkActive="active" class="stats-link">
+    @if (profile()) {
+      <img
+        class="nav-pic"
+        [src]="iconFor(profile())"
+        alt=""
+        (error)="$any($event.target).style.display = 'none'"
+      />
+    }
+    Stats
+  </a>
+
+  <div class="coins">Coins: {{ coins() }}</div>
 </nav>
 
 <router-outlet />

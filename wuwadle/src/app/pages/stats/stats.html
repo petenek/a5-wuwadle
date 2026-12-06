@@ -1,10 +1,19 @@
 <h1>Stats</h1>
 
-<p>Coins: {{ coins }}</p>
-<p>Daily wins: {{ dailyWins }}</p>
-<p>Unlimited wins: {{ unlimitedWins }}</p>
-<p>Total wins: {{ totalWins }}</p>
-<p>Average guesses per win: {{ averageGuesses }}</p>
+<div class="profile">
+  @if (profile) {
+    <img class="profile-pic" [src]="iconFor(profile)" [alt]="'Profile picture: ' + profile" />
+  } @else {
+    <div class="profile-pic empty">?</div>
+  }
+  <div>
+    <p>Coins: {{ coins }}</p>
+    <p>Daily wins: {{ dailyWins }}</p>
+    <p>Unlimited wins: {{ unlimitedWins }}</p>
+    <p>Total wins: {{ totalWins }}</p>
+    <p>Average guesses per win: {{ averageGuesses }}</p>
+  </div>
+</div>
 
 <h2>Collection ({{ ownedCount }} / {{ total }})</h2>
 
@@ -13,6 +22,10 @@
     <div
       [class]="'owned-card ' + tierFor(c.name)"
       [class.locked]="countOf(c.name) === 0"
+      role="button"
+      tabindex="0"
+      (click)="select(c.name)"
+      (keydown.enter)="select(c.name)"
     >
       <img
         class="portrait"
@@ -27,3 +40,26 @@
     </div>
   }
 </div>
+
+@if (selected) {
+  <div class="overlay" (click)="close()">
+    <div class="popup" (click)="$event.stopPropagation()">
+      <img
+        class="popup-icon"
+        [src]="iconFor(selected)"
+        alt=""
+        (error)="$any($event.target).style.display = 'none'"
+      />
+      <h3>{{ selected }}</h3>
+      <p>{{ tierNames[tierFor(selected)] }} - owned: {{ countOf(selected) }}</p>
+
+      <button [disabled]="countOf(selected) <= 1" (click)="sell()">
+        Sell 1 (+{{ sellValue(selected) }} coins)
+      </button>
+      <button (click)="makeProfile()">Set as profile picture</button>
+      <button class="close" (click)="close()">Close</button>
+
+      <p role="status">{{ message }}</p>
+    </div>
+  </div>
+}
