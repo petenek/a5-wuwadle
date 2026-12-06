@@ -36,6 +36,7 @@
   padding: 6px 8px;
   border-radius: 4px;
   cursor: pointer;
+  font-size: 17px;
 }
 
 .dropdown li:hover {

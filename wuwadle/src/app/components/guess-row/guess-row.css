@@ -1,16 +1,18 @@
 .row {
   display: grid;
-  grid-template-columns: 1.2fr repeat(6, 1fr);
-  gap: 4px;
+  grid-template-columns: 1.7fr repeat(6, 1fr);
+  gap: 6px;
   margin-bottom: 4px;
-  min-width: 520px;
+  min-width: 780px;
+  font-family: 'Noto Sans JP', sans-serif;
 }
 
 .name {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-left: 8px;
+  font-size: 18px;
+  padding-left: 10px;
   font-weight: 700;
   border: 1px solid #24324d;
   border-radius: 4px;
@@ -21,17 +23,17 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 34px;
+  min-height: 62px;
   padding: 2px;
   border-radius: 4px;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   text-align: center;
 }
 
 .match {
-  background: #0f766e;
+  background: linear-gradient(90deg, #008035, #006830, #007b34);;
 }
 
 .partial {
@@ -43,8 +45,8 @@
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
 }

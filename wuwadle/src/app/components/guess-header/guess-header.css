@@ -1,13 +1,13 @@
 .row {
   display: grid;
-  grid-template-columns: 1.2fr repeat(6, 1fr);
-  gap: 4px;
+  grid-template-columns: 1.7fr repeat(6, 1fr);
+  gap: 6px;
   margin-bottom: 4px;
-  min-width: 520px;
+  min-width: 780px;
 }
 
 .label {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-align: center;
