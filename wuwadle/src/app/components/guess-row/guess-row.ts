@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { iconUrl } from '../../data/icons';
 
 @Component({
   selector: 'app-guess-row',
@@ -17,5 +18,9 @@ export class GuessRow {
       return '~';
     }
     return '✗';
+  }
+
+  iconFor(name: string): string {
+    return iconUrl(name);
   }
 }

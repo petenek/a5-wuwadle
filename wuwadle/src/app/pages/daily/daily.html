@@ -8,7 +8,7 @@
     list="names"
     [(ngModel)]="guessText"
     (keyup.enter)="submitGuess()"
-    placeholder="Type a name..."
+    placeholder="Search character..."
   />
   <datalist id="names">
     @for (c of characters; track c.id) {

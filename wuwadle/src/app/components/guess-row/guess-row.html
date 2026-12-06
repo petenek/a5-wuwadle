@@ -1,5 +1,13 @@
 <div class="row">
-  <div class="name">{{ guess.character.name }}</div>
+  <div class="name">
+    <img
+      class="icon"
+      [src]="iconFor(guess.character.name)"
+      alt=""
+      (error)="$any($event.target).style.display = 'none'"
+    />
+    {{ guess.character.name }}
+  </div>
   @for (h of guess.hints; track h.label) {
     <div [class]="'tile ' + h.status">
       <span>{{ symbolFor(h.status) }}</span>
