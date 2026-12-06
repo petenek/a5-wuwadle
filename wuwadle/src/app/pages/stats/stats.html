@@ -5,3 +5,25 @@
 <p>Unlimited wins: {{ unlimitedWins }}</p>
 <p>Total wins: {{ totalWins }}</p>
 <p>Average guesses per win: {{ averageGuesses }}</p>
+
+<h2>Collection ({{ ownedCount }} / {{ total }})</h2>
+
+<div class="collection">
+  @for (c of sortedCharacters; track c.id) {
+    <div
+      [class]="'owned-card ' + tierFor(c.name)"
+      [class.locked]="countOf(c.name) === 0"
+    >
+      <img
+        class="portrait"
+        [src]="iconFor(c.name)"
+        alt=""
+        (error)="$any($event.target).style.display = 'none'"
+      />
+      <strong>{{ countOf(c.name) > 0 ? c.name : '???' }}</strong>
+      @if (countOf(c.name) > 1) {
+        <span class="count">x{{ countOf(c.name) }}</span>
+      }
+    </div>
+  }
+</div>

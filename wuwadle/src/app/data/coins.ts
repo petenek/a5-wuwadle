@@ -10,3 +10,12 @@ export async function addCoins(amount: number): Promise<number> {
   await saveData('coins', total);
   return total;
 }
+
+export async function spendCoins(amount: number): Promise<boolean> {
+  const coins = await getCoins();
+  if (coins < amount) {
+    return false;
+  }
+  await saveData('coins', coins - amount);
+  return true;
+}
