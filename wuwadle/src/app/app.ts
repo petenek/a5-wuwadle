@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { getProfile, profileName } from './data/collection';
 import { getCoins, coinBalance } from './data/coins';
@@ -11,7 +11,6 @@ import { iconUrl } from './data/icons';
   styleUrl: './app.css'
 })
 export class App implements OnInit {
-  protected readonly title = signal('wuwadle');
   profile = profileName;
   coins = coinBalance;
 

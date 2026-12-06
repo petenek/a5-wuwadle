@@ -1,9 +1,10 @@
+
 nav {
-  position: relative;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 4px;
-  padding: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -20,6 +21,22 @@ nav a.active {
   color: var(--bg);
 }
 
+.websiteTitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  justify-self: start;
+}
+
+.navLinks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
 .stats-link {
   display: flex;
   align-items: center;
@@ -34,24 +51,31 @@ nav a.active {
 }
 
 .coins {
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  transform: translateY(-50%);
+  justify-self: end;
   color: #f5c542;
   font-weight: 700;
 }
 
 @media (max-width: 600px) {
   nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .websiteTitle {
+    justify-self: center;
+    font-size: 22px;
+  }
+
+  .navLinks {
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
   }
 
   .coins {
-    position: static;
-    order: -1;
-    flex-basis: 100%;
-    transform: none;
-    text-align: right;
+    justify-self: center;
   }
 }

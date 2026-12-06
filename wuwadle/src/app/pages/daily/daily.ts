@@ -5,7 +5,7 @@ import { compareCharacters } from '../../data/compare';
 import { GuessRow } from '../../components/guess-row/guess-row';
 import { GuessHeader } from '../../components/guess-header/guess-header';
 import { saveData, loadData } from '../../data/storage';
-import { getCoins, addCoins } from '../../data/coins';
+import { addCoins } from '../../data/coins';
 import { recordWin } from '../../data/stats';
 import { GuessSearch } from '../../components/guess-search/guess-search';
 
@@ -18,12 +18,10 @@ import { GuessSearch } from '../../components/guess-search/guess-search';
 
 export class Daily implements OnInit {
   characters = CHARACTERS;
-  guessText = '';
   guesses: any[] = [];
   message = '';
   answer = this.pickDailyAnswer();
   won = false;
-  coins = 0;
   private cdr = inject(ChangeDetectorRef);
   
   get guessedIds(): number[] {
@@ -31,17 +29,16 @@ export class Daily implements OnInit {
   }
 
   onPick(name: string) {
-    this.guessText = name;
-    this.submitGuess();
+    this.submitGuess(name);
   }
 
-  submitGuess() {
+  submitGuess(name: string) {
     if (this.won) {
       return;
     }
 
     const found = this.characters.find(
-      (c) => c.name.toLowerCase() === this.guessText.trim().toLowerCase()
+      (c) => c.name.toLowerCase() === name.trim().toLowerCase()
     );
 
     if (!found) {
@@ -56,7 +53,6 @@ export class Daily implements OnInit {
 
     this.guesses.unshift({character: found, hints: compareCharacters(found, this.answer),});
     this.saveProgress();
-    this.guessText = '';
     this.message = '';
 
     if (found.id === this.answer.id) {
@@ -85,14 +81,12 @@ export class Daily implements OnInit {
   }
 
   async awardCoins() {
-    this.coins = await addCoins(160);
+    await addCoins(160);
     await recordWin('daily', this.guesses.length);
     this.cdr.markForCheck();
   }
 
   async ngOnInit() {
-    this.coins = await getCoins();
-    this.cdr.markForCheck();
     const saved = await loadData(this.storageKey());
     if (!saved) {
       return;

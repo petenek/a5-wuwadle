@@ -23,6 +23,7 @@ h2 {
   border-radius: 10px;
   font-size: 13px;
   text-align: center;
+  cursor: pointer;
 }
 
 .portrait {
@@ -39,10 +40,6 @@ h2 {
   font-size: 12px;
   font-weight: 700;
   color: #5cc8ff;
-}
-
-.locked {
-  opacity: 0.4;
 }
 
 .locked .portrait {
@@ -96,12 +93,9 @@ h2 {
   font-size: 32px;
 }
 
-.owned-card {
-  cursor: pointer;
-}
-
 .locked {
   cursor: default;
+  opacity: 0.4;
 }
 
 .overlay {

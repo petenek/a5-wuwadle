@@ -1,5 +1,5 @@
 import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
-import { getCoins, addCoins, spendCoins } from '../../data/coins';
+import { getCoins, spendCoins } from '../../data/coins';
 import { addToCollection } from '../../data/collection';
 import { openChests, PullResult } from '../../data/pull';
 import { CHESTS } from '../../data/chest-config';
@@ -67,8 +67,8 @@ export class Chests implements OnInit {
     this.cdr.markForCheck();
   }
 
-  async testCoins() {
-    this.coins = await addCoins(1000);
-    this.cdr.markForCheck();
-  }
+  // async testCoins() {
+  //   this.coins = await addCoins(1000);
+  //   this.cdr.markForCheck();
+  // }
 }
