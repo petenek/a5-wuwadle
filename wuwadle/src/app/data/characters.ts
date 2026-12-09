@@ -164,7 +164,7 @@ export const CHARACTERS: Character[] = [
   {
     id: 17,
     name: 'Danjin',
-    rarity: 5,
+    rarity: 4,
     gender: 'Female',
     weapon: 'Sword',
     element: 'Havoc',
