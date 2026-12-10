@@ -67,8 +67,8 @@ export class Chests implements OnInit {
     this.cdr.markForCheck();
   }
 
-  async testCoins() {
-    this.coins = await addCoins(1000);
-    this.cdr.markForCheck();
-  }
+  // async testCoins() {
+  //   this.coins = await addCoins(1000);
+  //   this.cdr.markForCheck();
+  // }
 }
