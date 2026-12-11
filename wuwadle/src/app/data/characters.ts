@@ -128,7 +128,7 @@ export const CHARACTERS: Character[] = [
     gender: 'Female',
     weapon: 'Sword',
     element: 'Fusion',
-    roles: ['Sub-DPS'],
+    roles: ['Sub-DPS','DPS'],
     version: '1.1',
   },
   {
@@ -515,7 +515,7 @@ export const CHARACTERS: Character[] = [
     id: 52,
     name: 'Xiangli Yao',
     rarity: 5,
-    gender: 'Female',
+    gender: 'Male',
     weapon: 'Gauntlets',
     element: 'Electro',
     roles: ['DPS'],
